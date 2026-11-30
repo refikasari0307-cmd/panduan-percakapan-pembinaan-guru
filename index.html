@@ -6,19 +6,19 @@
   <title>Perangkat Aksi - Panduan Percakapan Pembinaan Guru</title>
   <style>
     :root {
-      --bg: #f4f7f5;
-      --surface: #ffffff;
-      --surface-alt: #f9fbfa;
-      --primary: #0f5132;
-      --primary-dark: #0a3622;
-      --primary-light: #e8f3ed;
-      --accent: #b45309;
-      --accent-light: #fef3c7;
-      --danger: #991b1b;
-      --danger-light: #fee2e2;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --bg: #dbeafe;
+      --surface: #eff6ff;
+      --surface-alt: #e0f2fe;
+      --header-bg: #93c5fd;
+      --header-border: #2563eb;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: #bfdbfe;
+      --accent: #60a5fa;
+      --danger: #fca5a5;
+      --danger-border: #dc2626;
+      --text: #000000;
+      --border: #1d4ed8;
       --radius: 10px;
     }
 
@@ -42,16 +42,17 @@
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 24px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      color: var(--text);
     }
 
     header.app-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
+      background: var(--header-bg);
+      color: var(--text);
+      border: 2px solid var(--header-border);
       border-radius: var(--radius);
       padding: 22px 24px;
       margin-bottom: 18px;
@@ -68,11 +69,12 @@
     header.app-header h1 {
       margin: 0 0 6px;
       font-size: 1.45rem;
+      color: var(--text);
     }
 
     header.app-header p {
       margin: 0;
-      color: #d1fae5;
+      color: var(--text);
       font-size: 0.95rem;
     }
 
@@ -84,12 +86,13 @@
     }
 
     .timer-box {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--surface);
+      border: 2px solid var(--border);
       border-radius: 8px;
       padding: 10px 14px;
       min-width: 185px;
       text-align: center;
+      color: var(--text);
     }
 
     .timer-display {
@@ -97,11 +100,13 @@
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: 1px;
+      color: var(--text);
     }
 
     .timer-label {
-      font-size: 0.78rem;
-      color: #d1fae5;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
       margin-bottom: 6px;
     }
 
@@ -112,38 +117,36 @@
     }
 
     .pegangan {
-      background: var(--accent-light);
-      border-left: 4px solid var(--accent);
+      background: var(--primary-soft);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--header-border);
       padding: 12px 16px;
       border-radius: 6px;
       margin-top: 14px;
       font-size: 0.92rem;
-    }
-
-    .pegangan strong {
-      color: #78350f;
+      color: var(--text);
     }
 
     h2 {
       margin: 0 0 12px;
       font-size: 1.15rem;
-      color: var(--primary-dark);
-      border-bottom: 1px solid #e5e7eb;
+      color: var(--text);
+      border-bottom: 2px solid var(--primary);
       padding-bottom: 8px;
     }
 
     .grid-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
 
     .field label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       margin-bottom: 5px;
-      color: #374151;
+      color: var(--text);
     }
 
     .field input,
@@ -151,11 +154,12 @@
     .field textarea {
       width: 100%;
       padding: 9px 11px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 7px;
       font-family: inherit;
       font-size: 0.92rem;
-      background: #fff;
+      background: #ffffff;
+      color: var(--text);
     }
 
     .field textarea {
@@ -164,11 +168,12 @@
     }
 
     .stage-card {
-      border: 1px solid #e5e7eb;
+      border: 1.5px solid var(--border);
       background: var(--surface-alt);
       border-radius: 8px;
       padding: 14px 16px;
       margin-bottom: 12px;
+      color: var(--text);
     }
 
     .stage-head {
@@ -182,24 +187,25 @@
 
     .stage-title {
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--text);
       font-size: 0.98rem;
     }
 
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      background: var(--primary-light);
-      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
       margin-left: 6px;
     }
 
     .prompt-quote {
       font-style: italic;
-      color: #374151;
+      color: var(--text);
       margin: 0 0 10px;
       font-size: 0.93rem;
     }
@@ -213,79 +219,80 @@
     }
 
     .rec-status {
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-size: 0.84rem;
+      color: var(--text);
     }
 
     .rec-status.active {
-      color: #b91c1c;
-      font-weight: 600;
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     button {
       cursor: pointer;
-      border: 1px solid transparent;
+      border: 1.5px solid var(--border);
       border-radius: 7px;
       padding: 8px 13px;
       font-family: inherit;
       font-size: 0.88rem;
-      font-weight: 600;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      font-weight: 700;
+      color: var(--text);
+      transition: background 0.15s ease;
     }
 
     button:hover {
-      opacity: 0.92;
+      filter: brightness(0.95);
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: var(--text);
     }
 
     .btn-secondary {
-      background: #e5e7eb;
-      color: #1f2937;
+      background: var(--primary-soft);
+      color: var(--text);
     }
 
     .btn-light {
       background: #ffffff;
-      color: var(--primary-dark);
-      border-color: #cbd5e1;
+      color: var(--text);
     }
 
     .btn-accent {
       background: var(--accent);
-      color: #fff;
+      color: var(--text);
     }
 
     .btn-danger {
       background: var(--danger);
-      color: #fff;
+      border-color: var(--danger-border);
+      color: var(--text);
     }
 
     .btn-rec {
-      background: #fef2f2;
-      color: #991b1b;
-      border-color: #fecaca;
+      background: var(--primary-soft);
+      color: var(--text);
     }
 
     .btn-rec.recording {
-      background: #dc2626;
-      color: #fff;
-      border-color: #dc2626;
+      background: #93c5fd;
+      border-width: 2px;
+      color: var(--text);
     }
 
     .btn-sm {
       padding: 5px 10px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
     .rec-box {
       margin-top: 12px;
       padding: 14px;
       border-radius: 8px;
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      color: var(--text);
     }
 
     table {
@@ -293,30 +300,32 @@
       border-collapse: collapse;
       margin-top: 10px;
       font-size: 0.9rem;
+      color: var(--text);
     }
 
     th,
     td {
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
+      color: var(--text);
     }
 
     th {
-      background: var(--primary-light);
-      color: var(--primary-dark);
+      background: var(--primary-soft);
+      color: var(--text);
       font-weight: 700;
     }
 
     td[contenteditable="true"] {
-      background: #fff;
+      background: #ffffff;
       outline: none;
     }
 
     td[contenteditable="true"]:focus {
-      background: #f0fdf4;
-      box-shadow: inset 0 0 0 2px #16a34a;
+      background: #e0f2fe;
+      box-shadow: inset 0 0 0 2px var(--header-border);
     }
 
     .table-actions {
@@ -330,24 +339,26 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .sig-box {
-      border: 1px dashed #9ca3af;
+      border: 1.5px solid var(--border);
       border-radius: 8px;
       padding: 12px;
-      background: #fafafa;
+      background: var(--surface-alt);
+      color: var(--text);
     }
 
     .sig-box canvas {
       width: 100%;
       height: 140px;
-      background: #fff;
-      border: 1px solid #d1d5db;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
       border-radius: 6px;
       touch-action: none;
       display: block;
+      margin-top: 8px;
     }
 
     .sig-footer {
@@ -362,16 +373,18 @@
       margin-top: 8px;
       width: 100%;
       padding: 7px 9px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--text);
     }
 
-    /* Modal Arsip Sandi */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 24, 39, 0.58);
+      background: rgba(30, 58, 138, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
@@ -384,36 +397,39 @@
     }
 
     .modal-card {
-      background: #fff;
+      background: var(--surface);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
-      max-width: 780px;
+      max-width: 800px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
       padding: 22px 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      color: var(--text);
     }
 
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 2px solid var(--primary);
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
     .modal-head h3 {
       margin: 0;
-      color: var(--primary-dark);
+      color: var(--text);
     }
 
     .alert-err {
-      background: var(--danger-light);
-      color: var(--danger);
+      background: var(--danger);
+      border: 1.5px solid var(--danger-border);
+      color: var(--text);
+      font-weight: 600;
       padding: 8px 12px;
       border-radius: 6px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       margin-top: 8px;
       display: none;
     }
@@ -426,36 +442,49 @@
     }
 
     .archive-item {
-      border: 1px solid #d1d5db;
+      border: 1.5px solid var(--border);
       border-radius: 8px;
       padding: 12px 14px;
-      background: #f9fafb;
+      background: var(--surface-alt);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      color: var(--text);
     }
 
     .archive-meta strong {
-      color: var(--primary-dark);
+      color: var(--text);
     }
 
     .archive-meta small {
       display: block;
-      color: var(--muted);
+      color: var(--text);
+    }
+
+    .archive-preview {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
     }
 
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: var(--primary-dark);
-      color: #fff;
+      background: var(--header-bg);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
       padding: 10px 16px;
       border-radius: 8px;
       font-size: 0.88rem;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
       opacity: 0;
       transform: translateY(10px);
       transition: all 0.2s ease;
@@ -470,7 +499,8 @@
 
     @media print {
       body {
-        background: #fff;
+        background: #ffffff;
+        color: #000000;
       }
       .no-print,
       .stage-actions,
@@ -487,12 +517,8 @@
       }
       .card,
       header.app-header {
-        box-shadow: none;
-        border: 1px solid #ccc;
+        border: 1px solid #000000;
         break-inside: avoid;
-      }
-      .sig-box canvas {
-        border: 1px solid #999;
       }
     }
   </style>
@@ -506,7 +532,7 @@
           <p>Kepemimpinan Humanis Kepala Madrasah &bull; Target 20–30 Menit (Awal &amp; Akhir Semester)</p>
           <div class="top-actions no-print">
             <button type="button" class="btn-light" onclick="saveToArchive()">Simpan ke Arsip Kepala Madrasah</button>
-            <button type="button" class="btn-accent" onclick="openArchiveModal()">Arsip Percakapan (Sandi)</button>
+            <button type="button" class="btn-accent" onclick="openArchiveModal()">Arsip Percakapan (Sandi: 12345)</button>
             <button type="button" class="btn-light" onclick="window.print()">Cetak / Simpan PDF</button>
             <button type="button" class="btn-secondary" onclick="resetForm()">Sesi Baru</button>
           </div>
@@ -529,8 +555,12 @@
       <h2>Identitas Sesi Percakapan</h2>
       <div class="grid-meta">
         <div class="field">
-          <label for="guruKode">Guru (Kode / Nama)</label>
-          <input type="text" id="guruKode" placeholder="Contoh: G-07 / Ibu Rina (Mapel IPA)" />
+          <label for="namaKamadTop">Nama Kepala Madrasah</label>
+          <input type="text" id="namaKamadTop" placeholder="Masukkan nama Kepala Madrasah" oninput="syncNamesToSignatures()" />
+        </div>
+        <div class="field">
+          <label for="guruKode">Nama / Kode Guru</label>
+          <input type="text" id="guruKode" placeholder="Contoh: Ibu Rina (G-07 / IPA)" oninput="syncNamesToSignatures()" />
         </div>
         <div class="field">
           <label for="periodeSesi">Periode / Menempel Pada</label>
@@ -617,20 +647,20 @@
 
       <div class="rec-box no-print">
         <div class="field">
-          <label for="draftRekomendasi">Draf Rekomendasi Otomatis (Silakan sunting langsung sebelum dimasukkan ke tabel)</label>
-          <textarea id="draftRekomendasi" placeholder="Klik 'Susun Rekomendasi dari Jawaban' untuk menghasilkan draf otomatis berdasarkan jawaban guru..."></textarea>
+          <label for="draftRekomendasi">Rekomendasi Hasil Wawancara (Bisa langsung diedit jika guru ingin memperbaiki atau menambahkan)</label>
+          <textarea id="draftRekomendasi" placeholder="Klik 'Susun Rekomendasi dari Jawaban' atau ketik/edit langsung rekomendasi di sini..."></textarea>
         </div>
         <div class="table-actions">
           <button type="button" class="btn-primary btn-sm" onclick="generateRecommendation()">Susun Rekomendasi dari Jawaban</button>
-          <button type="button" class="btn-secondary btn-sm" onclick="applyDraftToTable()">Terapkan Draf ke Baris Tabel 4</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="applyDraftToTable()">Masukkan Rekomendasi ke Tabel 4</button>
         </div>
       </div>
 
       <table id="agreementTable">
         <thead>
           <tr>
-            <th style="width: 15%;">Guru (kode)</th>
-            <th style="width: 23%;">Tujuan</th>
+            <th style="width: 16%;">Guru (kode)</th>
+            <th style="width: 22%;">Tujuan</th>
             <th style="width: 24%;">Langkah kecil</th>
             <th style="width: 22%;">Dukungan</th>
             <th style="width: 16%;">Tinjau</th>
@@ -656,7 +686,7 @@
         <div class="sig-box">
           <strong>Tanda Tangan Kepala Madrasah</strong>
           <canvas id="sigKamad" width="420" height="140"></canvas>
-          <input type="text" class="sig-name-input" id="namaKamad" placeholder="Nama / NIP Kepala Madrasah" />
+          <input type="text" class="sig-name-input" id="namaKamadSig" placeholder="Nama Kepala Madrasah (otomatis terisi dari atas)" />
           <div class="sig-footer">
             <span class="rec-status">Tanda tangan di area atas</span>
             <button type="button" class="btn-secondary btn-sm" onclick="clearSignature('sigKamad')">Hapus TTD</button>
@@ -666,7 +696,7 @@
         <div class="sig-box">
           <strong>Tanda Tangan Guru</strong>
           <canvas id="sigGuru" width="420" height="140"></canvas>
-          <input type="text" class="sig-name-input" id="namaGuruSig" placeholder="Nama / Kode Guru" />
+          <input type="text" class="sig-name-input" id="namaGuruSig" placeholder="Nama / Kode Guru (otomatis terisi dari atas)" />
           <div class="sig-footer">
             <span class="rec-status">Tanda tangan di area atas</span>
             <button type="button" class="btn-secondary btn-sm" onclick="clearSignature('sigGuru')">Hapus TTD</button>
@@ -680,24 +710,24 @@
   <div class="modal-backdrop" id="archiveModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Arsip Percakapan Pembinaan Guru (Khusus Kepala Madrasah &amp; Admin)</h3>
+        <h3>Arsip Percakapan Pembinaan Guru (Sandi: 12345)</h3>
         <button type="button" class="btn-secondary btn-sm" onclick="closeArchiveModal()">Tutup</button>
       </div>
 
       <div id="authSection">
-        <p style="margin-top: 0; font-size: 0.92rem; color: #374151;">
-          Masukkan sandi akses untuk membuka kembali arsip percakapan yang tersimpan di perangkat ini apabila file PDF hilang.
+        <p style="margin-top: 0; font-size: 0.92rem;">
+          Masukkan sandi khusus Kepala Madrasah &amp; Admin (<strong>12345</strong>) untuk membuka dan melihat kembali semua percakapan yang tersimpan apabila file PDF hilang.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-          <input type="password" id="archivePassword" placeholder="Masukkan sandi (contoh: 12345)" style="padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 7px; flex: 1; min-width: 210px;" onkeydown="if(event.key==='Enter') verifyArchivePassword()" />
+          <input type="password" id="archivePassword" placeholder="Ketik sandi: 12345" style="padding: 9px 12px; border: 1.5px solid #1d4ed8; border-radius: 7px; flex: 1; min-width: 210px; background: #ffffff; color: #000000;" onkeydown="if(event.key==='Enter') verifyArchivePassword()" />
           <button type="button" class="btn-primary" onclick="verifyArchivePassword()">Buka Arsip</button>
         </div>
-        <div class="alert-err" id="authError">Sandi salah. Silakan periksa kembali sandi akses Kepala Madrasah / Admin.</div>
+        <div class="alert-err" id="authError">Sandi salah. Silakan masukkan sandi yang benar (12345).</div>
       </div>
 
       <div id="archiveContent" style="display: none;">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
-          <input type="text" id="archiveSearch" placeholder="Cari kode/nama guru atau tanggal..." oninput="renderArchiveList()" style="padding: 8px 11px; border: 1px solid #d1d5db; border-radius: 7px; flex: 1; min-width: 220px;" />
+          <input type="text" id="archiveSearch" placeholder="Cari nama/kode guru atau tanggal..." oninput="renderArchiveList()" style="padding: 8px 11px; border: 1.5px solid #1d4ed8; border-radius: 7px; flex: 1; min-width: 220px; background: #ffffff; color: #000000;" />
           <button type="button" class="btn-primary btn-sm" onclick="saveToArchive()">Simpan Sesi Saat Ini</button>
           <button type="button" class="btn-secondary btn-sm" onclick="lockArchive()">Kunci Kembali</button>
         </div>
@@ -709,21 +739,28 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const ARCHIVE_STORAGE_KEY = "madrasah_pembinaan_arsip_v1";
-    const ACCESS_PIN = "12345"; // Sandi akses Kepala Madrasah & Admin
+    const ARCHIVE_STORAGE_KEY = "madrasah_pembinaan_arsip_v2";
+    const ACCESS_PIN = "12345";
     let isArchiveUnlocked = false;
+    let memoryArchiveFallback = [];
 
-    // Inisialisasi tanggal hari ini
     document.getElementById("tanggalSesi").valueAsDate = new Date();
+
+    function syncNamesToSignatures() {
+      const kamadVal = document.getElementById("namaKamadTop").value;
+      const guruVal = document.getElementById("guruKode").value;
+      document.getElementById("namaKamadSig").value = kamadVal;
+      document.getElementById("namaGuruSig").value = guruVal;
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+      setTimeout(() => el.classList.remove("show"), 2800);
     }
 
-    // Timer 25 menit (target 20-30 menit)
+    // Timer 25 menit
     let totalSeconds = 25 * 60;
     let timerInterval = null;
 
@@ -833,10 +870,9 @@
             interimTranscript += transcript;
           }
         }
-        const combined = [baseText, finalTranscript.trim(), interimTranscript.trim()]
+        textarea.value = [baseText, finalTranscript.trim(), interimTranscript.trim()]
           .filter(Boolean)
           .join(" ");
-        textarea.value = combined;
       };
 
       recognition.onerror = (event) => {
@@ -856,7 +892,7 @@
       recognition.start();
     }
 
-    // Rekomendasi otomatis dari jawaban wawancara
+    // Rekomendasi hasil wawancara
     function generateRecommendation() {
       const guru = document.getElementById("guruKode").value.trim() || "Guru";
       const a2 = document.getElementById("ans2").value.trim();
@@ -880,11 +916,11 @@
 
       const tinjau = "Dievaluasi pada percakapan pembinaan berikutnya (awal/akhir semester).";
 
-      const draft = `Rekomendasi untuk ${guru}:\n• Tujuan: ${tujuan}\n• Langkah Kecil: ${langkahKecil}\n• Dukungan: ${dukungan}\n• Tinjau: ${tinjau}`;
-      document.getElementById("draftRekomendasi").value = draft;
+      document.getElementById("draftRekomendasi").value =
+        `Rekomendasi untuk ${guru}:\n• Tujuan: ${tujuan}\n• Langkah Kecil: ${langkahKecil}\n• Dukungan: ${dukungan}\n• Tinjau: ${tinjau}`;
 
       window.__parsedDraft = { guru, tujuan, langkahKecil, dukungan, tinjau };
-      showToast("Draf rekomendasi berhasil disusun. Silakan edit jika perlu.");
+      showToast("Rekomendasi disusun. Silakan langsung edit jika guru ingin memperbaiki/menambah.");
     }
 
     function applyDraftToTable() {
@@ -909,7 +945,7 @@
         firstRow.cells[3].textContent = d.dukungan;
         firstRow.cells[4].textContent = d.tinjau;
       }
-      showToast("Draf dimasukkan ke Tabel 4 dan siap disunting langsung.");
+      showToast("Rekomendasi dimasukkan ke Tabel 4 dan siap diedit langsung.");
     }
 
     function addAgreementRow() {
@@ -935,13 +971,13 @@
       }
     }
 
-    // Papan Tanda Tangan Digital (Canvas)
+    // Papan Tanda Tangan Digital
     const canvases = {};
 
     function initSignaturePad(canvasId) {
       const canvas = document.getElementById(canvasId);
       const ctx = canvas.getContext("2d");
-      ctx.strokeStyle = "#111827";
+      ctx.strokeStyle = "#000000";
       ctx.lineWidth = 2.4;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -1012,17 +1048,28 @@
     initSignaturePad("sigKamad");
     initSignaturePad("sigGuru");
 
-    // Arsip Percakapan Terproteksi Sandi (localStorage)
+    // Penyimpanan & Pembukaan Arsip Percakapan Bersandi (12345)
     function getArchives() {
       try {
-        return JSON.parse(localStorage.getItem(ARCHIVE_STORAGE_KEY) || "[]");
-      } catch (e) {
-        return [];
-      }
+        const raw = localStorage.getItem(ARCHIVE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            memoryArchiveFallback = parsed;
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return memoryArchiveFallback;
     }
 
     function setArchives(list) {
-      localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(list));
+      memoryArchiveFallback = list;
+      try {
+        localStorage.setItem(ARCHIVE_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        showToast("Peringatan: penyimpanan lokal penuh, arsip tetap aktif di sesi berjalan.");
+      }
     }
 
     function collectSessionData() {
@@ -1038,9 +1085,10 @@
       });
 
       return {
-        id: "SESI-" + Date.now(),
+        id: "SESI-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
         savedAt: new Date().toLocaleString("id-ID"),
-        guruKode: document.getElementById("guruKode").value.trim() || "Tanpa Kode/Nama",
+        namaKamad: document.getElementById("namaKamadTop").value.trim() || document.getElementById("namaKamadSig").value.trim(),
+        guruKode: document.getElementById("guruKode").value.trim() || "Tanpa Nama/Kode Guru",
         periodeSesi: document.getElementById("periodeSesi").value,
         tanggalSesi: document.getElementById("tanggalSesi").value,
         answers: {
@@ -1052,8 +1100,6 @@
         },
         draftRekomendasi: document.getElementById("draftRekomendasi").value,
         agreementRows: rows,
-        namaKamad: document.getElementById("namaKamad").value.trim(),
-        namaGuruSig: document.getElementById("namaGuruSig").value.trim(),
         sigKamadData: document.getElementById("sigKamad").toDataURL("image/png"),
         sigGuruData: document.getElementById("sigGuru").toDataURL("image/png")
       };
@@ -1064,14 +1110,17 @@
       const list = getArchives();
       list.unshift(data);
       setArchives(list);
-      showToast(`Tersimpan ke Arsip Kepala Madrasah (${data.guruKode}).`);
+      showToast(`Percakapan dengan ${data.guruKode} tersimpan di arsip.`);
       if (isArchiveUnlocked) {
         renderArchiveList();
       }
     }
 
     function openArchiveModal() {
-      document.getElementById("archiveModal").classList.add("open");
+      const modal = document.getElementById("archiveModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+
       if (isArchiveUnlocked) {
         document.getElementById("authSection").style.display = "none";
         document.getElementById("archiveContent").style.display = "block";
@@ -1081,12 +1130,14 @@
         document.getElementById("archiveContent").style.display = "none";
         document.getElementById("archivePassword").value = "";
         document.getElementById("authError").style.display = "none";
-        document.getElementById("archivePassword").focus();
+        setTimeout(() => document.getElementById("archivePassword").focus(), 50);
       }
     }
 
     function closeArchiveModal() {
-      document.getElementById("archiveModal").classList.remove("open");
+      const modal = document.getElementById("archiveModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
     }
 
     function verifyArchivePassword() {
@@ -1112,52 +1163,67 @@
     function renderArchiveList() {
       const keyword = (document.getElementById("archiveSearch")?.value || "").toLowerCase().trim();
       const container = document.getElementById("archiveList");
-      const list = getArchives().filter((item) => {
+      const all = getArchives();
+      const list = all.filter((item) => {
         if (!keyword) return true;
         return (
-          item.guruKode.toLowerCase().includes(keyword) ||
+          (item.guruKode || "").toLowerCase().includes(keyword) ||
+          (item.namaKamad || "").toLowerCase().includes(keyword) ||
           (item.tanggalSesi || "").toLowerCase().includes(keyword) ||
           (item.periodeSesi || "").toLowerCase().includes(keyword)
         );
       });
 
       if (list.length === 0) {
-        container.innerHTML = `<p style="color:#6b7280; font-size:0.9rem;">Belum ada arsip percakapan yang cocok atau tersimpan.</p>`;
+        container.innerHTML = `<p style="font-size:0.92rem; font-weight:600;">Belum ada arsip percakapan yang tersimpan pada browser perangkat ini.</p>`;
         return;
       }
 
       container.innerHTML = list
-        .map(
-          (item) => `
+        .map((item) => {
+          const ringkasanKesepakatan =
+            item.agreementRows?.[0]?.[2] ||
+            item.draftRekomendasi ||
+            item.answers?.ans5 ||
+            "Catatan kesepakatan tersimpan";
+          return `
           <div class="archive-item">
             <div class="archive-meta">
               <strong>${escapeHtml(item.guruKode)}</strong> &bull; <span>${escapeHtml(item.tanggalSesi || "-")}</span>
-              <small>${escapeHtml(item.periodeSesi || "")} &bull; Disimpan: ${escapeHtml(item.savedAt)}</small>
+              <small>Kepala Madrasah: ${escapeHtml(item.namaKamad || "-")} &bull; ${escapeHtml(item.periodeSesi || "")} &bull; Disimpan: ${escapeHtml(item.savedAt)}</small>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn-primary btn-sm" onclick="restoreArchiveItem('${item.id}')">Buka &amp; Cetak Ulang</button>
-              <button type="button" class="btn-danger btn-sm" onclick="deleteArchiveItem('${item.id}')">Hapus</button>
+              <button type="button" class="btn-primary btn-sm" onclick="restoreArchiveItem('${escapeHtml(item.id)}')">Buka &amp; Lihat Percakapan</button>
+              <button type="button" class="btn-danger btn-sm" onclick="deleteArchiveItem('${escapeHtml(item.id)}')">Hapus</button>
             </div>
-          </div>`
-        )
+            <div class="archive-preview">
+              <strong>Ringkasan Kesepakatan / Rekomendasi:</strong> ${escapeHtml(String(ringkasanKesepakatan).slice(0, 180))}
+            </div>
+          </div>`;
+        })
         .join("");
     }
 
     function restoreArchiveItem(id) {
       const item = getArchives().find((x) => x.id === id);
-      if (!item) return;
+      if (!item) {
+        showToast("Data arsip tidak ditemukan.");
+        return;
+      }
 
+      document.getElementById("namaKamadTop").value = item.namaKamad || "";
       document.getElementById("guruKode").value = item.guruKode || "";
+      document.getElementById("namaKamadSig").value = item.namaKamad || "";
+      document.getElementById("namaGuruSig").value = item.guruKode || "";
       document.getElementById("periodeSesi").value = item.periodeSesi || "Awal Semester - Supervisi Akademik";
       document.getElementById("tanggalSesi").value = item.tanggalSesi || "";
+
       document.getElementById("ans1").value = item.answers?.ans1 || "";
       document.getElementById("ans2").value = item.answers?.ans2 || "";
       document.getElementById("ans3").value = item.answers?.ans3 || "";
       document.getElementById("ans4").value = item.answers?.ans4 || "";
       document.getElementById("ans5").value = item.answers?.ans5 || "";
       document.getElementById("draftRekomendasi").value = item.draftRekomendasi || "";
-      document.getElementById("namaKamad").value = item.namaKamad || "";
-      document.getElementById("namaGuruSig").value = item.namaGuruSig || "";
 
       const tbody = document.getElementById("agreementBody");
       tbody.innerHTML = "";
@@ -1177,26 +1243,27 @@
       loadSignatureFromDataUrl("sigGuru", item.sigGuruData);
 
       closeArchiveModal();
-      showToast(`Arsip percakapan ${item.guruKode} berhasil dibuka kembali.`);
+      showToast(`Percakapan dengan ${item.guruKode} berhasil dibuka kembali.`);
     }
 
     function deleteArchiveItem(id) {
       const updated = getArchives().filter((x) => x.id !== id);
       setArchives(updated);
       renderArchiveList();
-      showToast("Satu item arsip dihapus.");
+      showToast("Satu arsip percakapan dihapus.");
     }
 
     function resetForm() {
       stopSpeech();
+      document.getElementById("namaKamadTop").value = "";
       document.getElementById("guruKode").value = "";
+      document.getElementById("namaKamadSig").value = "";
+      document.getElementById("namaGuruSig").value = "";
       document.getElementById("tanggalSesi").valueAsDate = new Date();
       for (let i = 1; i <= 5; i++) {
         document.getElementById(`ans${i}`).value = "";
       }
       document.getElementById("draftRekomendasi").value = "";
-      document.getElementById("namaKamad").value = "";
-      document.getElementById("namaGuruSig").value = "";
 
       const tbody = document.getElementById("agreementBody");
       tbody.innerHTML = `
@@ -1219,7 +1286,8 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
   </script>
 </body>
