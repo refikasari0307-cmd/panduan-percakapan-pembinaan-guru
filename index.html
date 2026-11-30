@@ -532,7 +532,7 @@
           <p>Kepemimpinan Humanis Kepala Madrasah &bull; Target 20–30 Menit (Awal &amp; Akhir Semester)</p>
           <div class="top-actions no-print">
             <button type="button" class="btn-light" onclick="saveToArchive()">Simpan ke Arsip Kepala Madrasah</button>
-            <button type="button" class="btn-accent" onclick="openArchiveModal()">Arsip Percakapan (Sandi: 12345)</button>
+            <button type="button" class="btn-accent" onclick="openArchiveModal()">Arsip Percakapan</button>
             <button type="button" class="btn-light" onclick="window.print()">Cetak / Simpan PDF</button>
             <button type="button" class="btn-secondary" onclick="resetForm()">Sesi Baru</button>
           </div>
@@ -686,7 +686,7 @@
         <div class="sig-box">
           <strong>Tanda Tangan Kepala Madrasah</strong>
           <canvas id="sigKamad" width="420" height="140"></canvas>
-          <input type="text" class="sig-name-input" id="namaKamadSig" placeholder="Nama Kepala Madrasah (otomatis terisi dari atas)" />
+          <input type="text" class="sig-name-input" id="namaKamadSig" placeholder="Nama Kepala Madrasah" />
           <div class="sig-footer">
             <span class="rec-status">Tanda tangan di area atas</span>
             <button type="button" class="btn-secondary btn-sm" onclick="clearSignature('sigKamad')">Hapus TTD</button>
@@ -696,7 +696,7 @@
         <div class="sig-box">
           <strong>Tanda Tangan Guru</strong>
           <canvas id="sigGuru" width="420" height="140"></canvas>
-          <input type="text" class="sig-name-input" id="namaGuruSig" placeholder="Nama / Kode Guru (otomatis terisi dari atas)" />
+          <input type="text" class="sig-name-input" id="namaGuruSig" placeholder="Nama / Kode Guru" />
           <div class="sig-footer">
             <span class="rec-status">Tanda tangan di area atas</span>
             <button type="button" class="btn-secondary btn-sm" onclick="clearSignature('sigGuru')">Hapus TTD</button>
@@ -710,19 +710,19 @@
   <div class="modal-backdrop" id="archiveModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Arsip Percakapan Pembinaan Guru (Sandi: 12345)</h3>
+        <h3>Arsip Percakapan Pembinaan Guru</h3>
         <button type="button" class="btn-secondary btn-sm" onclick="closeArchiveModal()">Tutup</button>
       </div>
 
       <div id="authSection">
         <p style="margin-top: 0; font-size: 0.92rem;">
-          Masukkan sandi khusus Kepala Madrasah &amp; Admin (<strong>12345</strong>) untuk membuka dan melihat kembali semua percakapan yang tersimpan apabila file PDF hilang.
+          Masukkan sandi akses Kepala Madrasah untuk melihat kembali semua percakapan yang tersimpan.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
-          <input type="password" id="archivePassword" placeholder="Ketik sandi: 12345" style="padding: 9px 12px; border: 1.5px solid #1d4ed8; border-radius: 7px; flex: 1; min-width: 210px; background: #ffffff; color: #000000;" onkeydown="if(event.key==='Enter') verifyArchivePassword()" />
+          <input type="password" id="archivePassword" placeholder="Masukkan sandi akses" style="padding: 9px 12px; border: 1.5px solid #1d4ed8; border-radius: 7px; flex: 1; min-width: 210px; background: #ffffff; color: #000000;" onkeydown="if(event.key==='Enter') verifyArchivePassword()" />
           <button type="button" class="btn-primary" onclick="verifyArchivePassword()">Buka Arsip</button>
         </div>
-        <div class="alert-err" id="authError">Sandi salah. Silakan masukkan sandi yang benar (12345).</div>
+        <div class="alert-err" id="authError">Sandi salah. Silakan coba lagi.</div>
       </div>
 
       <div id="archiveContent" style="display: none;">
@@ -1048,7 +1048,7 @@
     initSignaturePad("sigKamad");
     initSignaturePad("sigGuru");
 
-    // Penyimpanan & Pembukaan Arsip Percakapan Bersandi (12345)
+    // Penyimpanan & Pembukaan Arsip Percakapan Bersandi
     function getArchives() {
       try {
         const raw = localStorage.getItem(ARCHIVE_STORAGE_KEY);
