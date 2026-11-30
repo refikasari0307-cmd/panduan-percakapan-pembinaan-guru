@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perangkat Aksi — Panduan Percakapan Pembinaan Guru</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            madrasah: {
+              50: '#f0fdf7',
+              100: '#dcfce9',
+              200: '#bbf7d4',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            cream: {
+              50: '#fdfcf8',
+              100: '#f8f5ec',
+              200: '#efe9d8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #f8f5ec;
+      color: #1e293b;
+    }
+
+    /* Animasi gelombang suara saat merekam */
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: soundWave 0.9s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+
+    /* Styling sel tabel yang bisa diedit */
+    [contenteditable="true"]:focus {
+      outline: 2px solid #059669;
+      background-color: #f0fdf7;
+      border-radius: 0.375rem;
+    }
+    [contenteditable="true"]:empty:before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      font-style: italic;
+      pointer-events: none;
+    }
+
+    /* Styling Canvas Tanda Tangan */
+    .sig-canvas {
+      touch-action: none;
+      cursor: crosshair;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Pengaturan Cetak / PDF Rapi (Setengah Halaman / A4) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 14mm;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        margin-bottom: 10px !important;
+        padding: 12px !important;
+        break-inside: avoid;
+      }
+      .print-compact-header {
+        background: #064e3b !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 12px 16px !important;
+        border-radius: 8px !important;
+      }
+      input, select, textarea {
+        border: none !important;
+        border-bottom: 1px solid #94a3b8 !important;
+        background: transparent !important;
+        padding: 2px 4px !important;
+        border-radius: 0 !important;
+        font-weight: 600 !important;
+      }
+      table.agreement-table th {
+        background-color: #ecfdf5 !important;
+        color: #064e3b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sig-canvas {
+        background-image: none !important;
+        border: 1px dashed #94a3b8 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-madrasah-200 selection:text-madrasah-900">
+
+  <!-- Toast / Notifikasi Non-Blocking -->
+  <div id="toastBox" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Container Utama -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 1. HEADER & IDENTITAS SESI -->
+    <header class="print-compact-header bg-gradient-to-br from-madrasah-900 via-madrasah-800 to-emerald-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg mb-6 relative overflow-hidden">
+      <!-- Ornamen Geometris Halus -->
+      <div class="no-print absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/5 pointer-events-none"></div>
+      <div class="no-print absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-emerald-400/10 pointer-events-none"></div>
+
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 relative z-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-semibold tracking-wide uppercase mb-2">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Lampiran 1 • Perangkat Aksi Kepala Madrasah
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            Perangkat Aksi — Panduan Percakapan Pembinaan Guru
+          </h1>
+          <p class="text-emerald-100/90 text-sm sm:text-base mt-1.5">
+            Kepemimpinan Humanis Kepala Madrasah <span class="text-emerald-300 font-medium">(Instruksional • Transformasional • Distributif)</span>
+          </p>
+        </div>
+
+        <!-- Timer Sesi 25 Menit -->
+        <div class="no-print bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5 flex flex-col items-center sm:items-end shrink-0">
+          <span class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Durasi Target (20–30 Menit)</span>
+          <div id="timerDisplay" class="font-display text-2xl sm:text-3xl font-bold tabular-nums tracking-tight my-1">25:00</div>
+          <div class="flex items-center gap-1.5">
+            <button id="btnStartTimer" onclick="toggleTimer()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-madrasah-950 font-semibold text-xs transition flex items-center gap-1 shadow-sm">
+              <svg id="iconPlay" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+              <span id="textStartTimer">Mulai</span>
+            </button>
+            <button onclick="resetTimer()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white font-medium text-xs transition" title="Reset ke 25 menit">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel Pengingat Pegangan Kepala Madrasah -->
+    <section class="print-card bg-amber-50/90 border border-amber-200/90 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm flex items-start gap-3.5">
+      <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      </div>
+      <div>
+        <h2 class="text-sm font-bold text-amber-900 uppercase tracking-wide">Pegangan Kepala Madrasah</h2>
+        <p class="text-sm sm:text-base text-amber-950/90 mt-0.5 leading-relaxed">
+          “Dengarkan lebih banyak daripada berbicara, hindari menilai, dan akhiri dengan satu langkah kecil yang disepakati. Tinjau hasilnya pada percakapan berikutnya.”
+        </p>
+      </div>
+    </section>
+
+    <!-- Form Identitas Sesi -->
+    <section class="print-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200/80 mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-base sm:text-lg font-bold text-madrasah-900 flex items-center gap-2">
+          <span class="w-2 h-6 rounded-full bg-madrasah-600 inline-block"></span>
+          Identitas Sesi Percakapan
+        </h2>
+        <span class="no-print text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Menempel pada supervisi / obrolan santai</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div>
+          <label for="inputGuru" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nama / Kode Guru</label>
+          <input type="text" id="inputGuru" placeholder="Contoh: Ahmad Fauzi, S.Pd. (G-04)" oninput="syncIdentity()"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="inputMapel" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Mata Pelajaran / Tugas Tambahan</label>
+          <input type="text" id="inputMapel" placeholder="Contoh: IPA / Pembina OSN"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="inputTanggal" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Tanggal Percakapan</label>
+          <input type="date" id="inputTanggal"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="inputPeriode" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Periode Pembinaan</label>
+          <select id="inputPeriode"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 bg-white focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none transition">
+            <option value="Awal Semester">Awal Semester (Pertemuan 1)</option>
+            <option value="Akhir Semester">Akhir Semester (Pertemuan 2 / Tinjauan)</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="inputKamad" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Nama Kepala Madrasah</label>
+          <input type="text" id="inputKamad" placeholder="Contoh: Dr. H. Muhammad Ridwan, M.Pd." oninput="syncIdentity()"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none transition" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ALUR PERCAKAPAN & ALAT REKAM TRANSKRIP SUARA (TABEL 3) -->
+    <section class="no-print mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-madrasah-900 flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-madrasah-600 inline-block"></span>
+            Alur Percakapan & Transkrip Wawancara (Tabel 3)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Klik tombol <strong>Rekam Suara</strong> pada tiap tahap untuk mentranskripkan jawaban guru secara otomatis (<code class="text-xs bg-slate-200/70 px-1.5 py-0.5 rounded">id-ID</code>), atau ketik/sunting langsung.
+          </p>
+        </div>
+
+        <!-- Status Dukungan Speech API -->
+        <div id="speechSupportBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span>Transkrip Suara Siap (id-ID)</span>
+        </div>
+      </div>
+
+      <!-- Daftar 5 Tahapan Percakapan -->
+      <div id="stagesContainer" class="space-y-4">
+        <!-- Dirender via JavaScript agar terstruktur rapi -->
+      </div>
+
+      <!-- Tombol Aksi Generator Rekomendasi -->
+      <div class="mt-6 bg-gradient-to-r from-madrasah-800 to-emerald-700 rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-display font-bold text-base sm:text-lg">Siap Menyusun Catatan Kesepakatan?</h3>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-0.5">
+            Sistem akan menganalisis hasil transkrip wawancara di atas menjadi draf rekomendasi yang dapat langsung disunting bersama guru.
+          </p>
+        </div>
+        <button onclick="generateRecommendations()"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-madrasah-950 font-bold text-sm shadow-md transition transform active:scale-95 flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          Buat Rekomendasi Otomatis dari Hasil Wawancara
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. TABEL 4: CATATAN KESEPAKATAN (EDITABLE) & TANDA TANGAN -->
+    <section id="agreementSection" class="print-card bg-white rounded-2xl p-5 sm:p-7 shadow-md border border-stone-200">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-madrasah-100 text-madrasah-800 text-xs font-bold">TABEL 4</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-madrasah-900">
+              Catatan Kesepakatan (Diisi Bersama)
+            </h2>
+          </div>
+          <p class="no-print text-xs text-slate-500 mt-1">
+            Klik langsung pada sel tabel di bawah ini jika guru ingin memperbaiki, menyempurnakan, atau menambahkan butir kesepakatan.
+          </p>
+        </div>
+
+        <button onclick="addAgreementRow()"
+          class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-madrasah-50 hover:bg-madrasah-100 text-madrasah-800 border border-madrasah-200 font-semibold text-xs transition self-start sm:self-auto cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          + Tambah Baris Kesepakatan
+        </button>
+      </div>
+
+      <!-- Tabel 4 Sesuai Format Dokumen -->
+      <div class="overflow-x-auto rounded-xl border border-slate-300">
+        <table class="agreement-table w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-madrasah-900 text-white text-xs uppercase tracking-wider">
+              <th class="p-3 border-r border-madrasah-700 w-[16%]">Guru (Kode)</th>
+              <th class="p-3 border-r border-madrasah-700 w-[23%]">Tujuan</th>
+              <th class="p-3 border-r border-madrasah-700 w-[25%]">Langkah Kecil</th>
+              <th class="p-3 border-r border-madrasah-700 w-[21%]">Dukungan</th>
+              <th class="p-3 w-[15%]">Tinjau</th>
+              <th class="no-print p-2 w-10 text-center bg-madrasah-950">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="agreementTableBody" class="divide-y divide-slate-300 bg-white">
+            <!-- Baris default awal -->
+            <tr class="align-top hover:bg-slate-50/70 transition">
+              <td class="p-2.5 border-r border-slate-300 font-medium text-slate-800">
+                <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed cell-guru" data-placeholder="Nama / Kode Guru..."></div>
+              </td>
+              <td class="p-2.5 border-r border-slate-300 text-slate-800">
+                <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Tujuan pengembangan pembelajaran..."></div>
+              </td>
+              <td class="p-2.5 border-r border-slate-300 text-slate-800">
+                <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Satu langkah kecil konkret yang disepakati..."></div>
+              </td>
+              <td class="p-2.5 border-r border-slate-300 text-slate-800">
+                <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Dukungan madrasah / peran guru..."></div>
+              </td>
+              <td class="p-2.5 text-slate-800">
+                <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Waktu tinjau ulang..."></div>
+              </td>
+              <td class="no-print p-2 text-center align-middle">
+                <button onclick="removeAgreementRow(this)" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition" title="Hapus baris">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Catatan Tambahan Bersama (Opsional / Editable) -->
+      <div class="mt-4 bg-cream-50 border border-stone-200 rounded-xl p-3.5">
+        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Catatan Tambahan / Komitmen Bersama (Opsional — Klik untuk mengedit)</label>
+        <div id="extraNotes" contenteditable="true" class="text-sm text-slate-700 min-h-[38px] p-1.5 leading-relaxed"
+          data-placeholder="Tambahkan catatan khusus hasil kesepakatan bersama jika diperlukan..."></div>
+      </div>
+
+      <!-- 4. KOLOM TANDA TANGAN DIGITAL (CANVAS SIGNATURE PAD) -->
+      <div class="mt-6 pt-5 border-t border-slate-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-sm font-bold text-madrasah-900 uppercase tracking-wider">Pengesahan Kesepakatan Bersama</h3>
+          <span class="no-print text-xs text-slate-500">Goreskan tanda tangan menggunakan mouse atau jari pada layar sentuh</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Tanda Tangan Kiri: Guru yang Dibina -->
+          <div class="flex flex-col items-center bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+            <span class="text-xs font-semibold text-slate-600 mb-2">Guru yang Dibina,</span>
+            <div class="w-full relative">
+              <canvas id="sigCanvasGuru" class="sig-canvas w-full h-32 bg-white border border-slate-300 rounded-lg"></canvas>
+              <button type="button" onclick="clearSignature('sigCanvasGuru')"
+                class="no-print absolute top-2 right-2 px-2.5 py-1 rounded-md bg-white/90 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 text-[11px] font-medium shadow-xs transition cursor-pointer">
+                Hapus TTD
+              </button>
+            </div>
+            <div class="w-4/5 border-b border-slate-800 mt-3"></div>
+            <p id="displayNamaGuru" class="text-sm font-bold text-slate-900 mt-1.5 text-center">( Nama / Kode Guru )</p>
+            <p class="text-[11px] text-slate-500">NIP / Kode Guru</p>
+          </div>
+
+          <!-- Tanda Tangan Kanan: Kepala Madrasah -->
+          <div class="flex flex-col items-center bg-slate-50/70 border border-slate-200 rounded-xl p-4">
+            <span class="text-xs font-semibold text-slate-600 mb-2">Kepala Madrasah,</span>
+            <div class="w-full relative">
+              <canvas id="sigCanvasKamad" class="sig-canvas w-full h-32 bg-white border border-slate-300 rounded-lg"></canvas>
+              <button type="button" onclick="clearSignature('sigCanvasKamad')"
+                class="no-print absolute top-2 right-2 px-2.5 py-1 rounded-md bg-white/90 hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 text-[11px] font-medium shadow-xs transition cursor-pointer">
+                Hapus TTD
+              </button>
+            </div>
+            <div class="w-4/5 border-b border-slate-800 mt-3"></div>
+            <p id="displayNamaKamad" class="text-sm font-bold text-slate-900 mt-1.5 text-center">( Nama Kepala Madrasah )</p>
+            <p class="text-[11px] text-slate-500">Kepala Madrasah</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Ekspor / Cetak / Reset Sesi -->
+      <div class="no-print mt-7 pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <button type="button" onclick="resetAllSession()"
+          class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition cursor-pointer">
+          Mulai Sesi Baru (Bersihkan Form)
+        </button>
+
+        <div class="flex flex-col sm:flex-row w-full sm:w-auto gap-2.5">
+          <button type="button" onclick="copySummaryText()"
+            class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-madrasah-100 hover:bg-madrasah-200 text-madrasah-900 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Salin Teks Ringkasan
+          </button>
+
+          <button type="button" onclick="window.print()"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-madrasah-700 hover:bg-madrasah-800 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Cetak / Simpan PDF (Setengah Halaman / A4 Rapi)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Kecil -->
+    <footer class="no-print text-center text-xs text-slate-500 mt-6 pb-4">
+      Perangkat Aksi Pembinaan Guru • Mengacu pada Lampiran 1 Gaya Kepemimpinan Humanis Kepala Madrasah
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA TAHAPAN PERCAKAPAN (SESUAI TABEL 3 LAMPIRAN 1)
+    // =========================================================================
+    const conversationStages = [
+      {
+        id: 1,
+        duration: '3 menit',
+        dimension: 'Pembuka • Membangun Rasa Aman Psikologis',
+        badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+        question: '“Bagaimana kabar mengajar Bapak/Ibu akhir-akhir ini?”',
+        hint: 'Dengarkan dengan empati tanpa menyela; gali kondisi kelas, beban mengajar, dan suasana hati guru.',
+        placeholder: 'Hasil transkrip atau ringkasan kondisi mengajar guru saat ini...'
+      },
+      {
+        id: 2,
+        duration: '7 menit',
+        dimension: 'Dimensi Instruksional',
+        badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        question: '“Apa yang paling berjalan baik di kelas? Apa yang membuatnya berhasil?”',
+        hint: 'Fokus pada praktik pembelajaran efektif, keterlibatan siswa, perangkat ajar, dan kedisiplinan jam belajar.',
+        placeholder: 'Hasil transkrip keberhasilan praktik mengajar guru di kelas...'
+      },
+      {
+        id: 3,
+        duration: '7 menit',
+        dimension: 'Dimensi Transformasional',
+        badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
+        question: '“Satu hal baru apa yang ingin dicoba semester ini? Bagaimana kaitannya dengan tujuan madrasah?”',
+        hint: 'Dorong inisiatif inovatif guru (metode baru, media, pembinaan prestasi/KSM/OSN, literasi) yang terarah pada mutu pembelajaran.',
+        placeholder: 'Hasil transkrip inovasi atau satu langkah baru yang ingin dicoba guru...'
+      },
+      {
+        id: 4,
+        duration: '5 menit',
+        dimension: 'Dimensi Distributif',
+        badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
+        question: '“Bantuan apa yang dibutuhkan? Peran apa yang bisa Bapak/Ibu ambil?”',
+        hint: 'Petakan dukungan konkret madrasah (kombel/MGMP, sarana, jadwal) serta peran aktif/kepemimpinan guru.',
+        placeholder: 'Hasil transkrip kebutuhan dukungan dan peran yang siap diambil guru...'
+      },
+      {
+        id: 5,
+        duration: '3 menit',
+        dimension: 'Penutup & Apresiasi',
+        badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+        question: 'Kepala Madrasah merangkum kesepakatan dan menyampaikan apresiasi',
+        hint: 'Tegaskan kembali satu langkah kecil yang disepakati, beri apresiasi tulus atas dedikasi guru, dan tentukan jadwal tinjau.',
+        placeholder: 'Rangkuman apresiasi dan poin penguatan akhir sesi wawancara...'
+      }
+    ];
+
+    // =========================================================================
+    // 2. RENDER KARTU TAHAPAN WAWANCARA
+    // =========================================================================
+    function renderStages() {
+      const container = document.getElementById('stagesContainer');
+      container.innerHTML = conversationStages.map(stage => `
+        <article id="cardStage-${stage.id}" class="bg-white rounded-2xl p-5 shadow-sm border border-stone-200/90 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-madrasah-800 text-white text-xs font-bold">${stage.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${stage.badgeColor}">${stage.dimension}</span>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  ${stage.duration}
+                </span>
+              </div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                ${stage.question}
+              </h3>
+              <p class="text-xs text-slate-500">${stage.hint}</p>
+            </div>
+
+            <!-- Tombol Rekam Suara per Tahap -->
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="btnRecord-${stage.id}" onclick="toggleRecording(${stage.id})"
+                class="px-3.5 py-2 rounded-xl bg-madrasah-50 hover:bg-madrasah-100 text-madrasah-800 border border-madrasah-300 font-semibold text-xs flex items-center gap-2 transition cursor-pointer">
+                <svg class="w-4 h-4 text-madrasah-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+                <span>Mulai Rekam Suara</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Indikator Status Merekam Real-Time -->
+          <div id="recordingStatus-${stage.id}" class="hidden mb-2.5 px-3.5 py-2 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-0.5 h-4">
+                <span class="wave-bar w-1 h-full bg-rose-600 rounded-full"></span>
+                <span class="wave-bar w-1 h-full bg-rose-600 rounded-full"></span>
+                <span class="wave-bar w-1 h-full bg-rose-600 rounded-full"></span>
+                <span class="wave-bar w-1 h-full bg-rose-600 rounded-full"></span>
+                <span class="wave-bar w-1 h-full bg-rose-600 rounded-full"></span>
+              </div>
+              <span class="text-xs font-semibold text-rose-700">Merekam suara guru (Bahasa Indonesia)... Silakan berbicara.</span>
+            </div>
+            <span id="interimText-${stage.id}" class="text-xs italic text-rose-600 truncate max-w-[45%]"></span>
+          </div>
+
+          <!-- Kolom Jawaban / Respons Guru -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="answerStage-${stage.id}" class="text-xs font-semibold text-slate-600">Jawaban / Respons Guru (Otomatis & Dapat Diedit):</label>
+              <button type="button" onclick="clearStageAnswer(${stage.id})" class="text-[11px] text-slate-400 hover:text-rose-600 transition cursor-pointer">Bersihkan teks</button>
+            </div>
+            <textarea id="answerStage-${stage.id}" rows="3" placeholder="${stage.placeholder}"
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-800 leading-relaxed focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none transition"></textarea>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 3. WEB SPEECH API (TRANSKRIP SUARA REAL-TIME id-ID)
+    // =========================================================================
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let activeStageId = null;
+    let isRecording = false;
+
+    function initSpeechRecognition() {
+      const badge = document.getElementById('speechSupportBadge');
+      if (!SpeechRecognition) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 self-start sm:self-auto';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Mode Ketik Manual (Browser tidak mendukung Speech API)</span>`;
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'id-ID';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onresult = (event) => {
+        if (!activeStageId) return;
+        const textarea = document.getElementById(`answerStage-${activeStageId}`);
+        const interimEl = document.getElementById(`interimText-${activeStageId}`);
+        let finalTranscript = '';
+        let interimTranscript = '';
+
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript;
+          } else {
+            interimTranscript += transcript;
+          }
+        }
+
+        if (interimEl) {
+          interimEl.textContent = interimTranscript ? `“${interimTranscript}...”` : '';
+        }
+
+        if (finalTranscript) {
+          const cleaned = finalTranscript.trim();
+          const currentVal = textarea.value.trim();
+          // Kapitalisasi huruf pertama kalimat baru
+          const formatted = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+          textarea.value = currentVal ? `${currentVal} ${formatted}.` : `${formatted}.`;
+          textarea.scrollTop = textarea.scrollHeight;
+        }
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') {
+          showToast('Izin mikrofon ditolak browser. Silakan izinkan mikrofon atau gunakan input teks manual.', 'error');
+        } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
+          showToast(`Gangguan perekaman (${event.error}). Anda tetap dapat mengetik manual.`, 'warning');
+        }
+        stopRecordingUI();
+      };
+
+      recognition.onend = () => {
+        // Jika pengguna belum menekan Stop, lanjutkan mendengarkan secara mulus
+        if (isRecording && activeStageId !== null) {
+          try {
+            recognition.start();
+          } catch (e) {
+            stopRecordingUI();
+          }
+        } else {
+          stopRecordingUI();
+        }
+      };
+    }
+
+    function toggleRecording(stageId) {
+      if (!SpeechRecognition) {
+        showToast('Browser Anda belum mendukung transkrip suara otomatis. Silakan ketik langsung pada kolom jawaban.', 'warning');
+        document.getElementById(`answerStage-${stageId}`).focus();
+        return;
+      }
+
+      // Jika sedang merekam di tahap yang sama -> hentikan
+      if (isRecording && activeStageId === stageId) {
+        isRecording = false;
+        activeStageId = null;
+        try { recognition.stop(); } catch (e) {}
+        stopRecordingUI();
+        showToast('Perekaman tahap dihentikan.', 'info');
+        return;
+      }
+
+      // Jika sedang merekam di tahap lain -> hentikan dulu lalu pindah
+      if (isRecording && activeStageId !== stageId) {
+        isRecording = false;
+        try { recognition.stop(); } catch (e) {}
+        stopRecordingUI();
+      }
+
+      // Mulai rekam pada stageId terpilih
+      activeStageId = stageId;
+      isRecording = true;
+      updateRecordingUI(stageId, true);
+
+      try {
+        recognition.start();
+        showToast(`Merekam jawaban guru pada Tahap ${stageId}...`, 'success');
+      } catch (e) {
+        isRecording = false;
+        activeStageId = null;
+        stopRecordingUI();
+      }
+    }
+
+    function updateRecordingUI(stageId, recording) {
+      const btn = document.getElementById(`btnRecord-${stageId}`);
+      const status = document.getElementById(`recordingStatus-${stageId}`);
+      const card = document.getElementById(`cardStage-${stageId}`);
+
+      if (recording) {
+        btn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs flex items-center gap-2 shadow-sm transition cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-2.5 h-2.5 rounded-xs bg-white inline-block animate-pulse"></span>
+          <span>Stop Rekam</span>
+        `;
+        status.classList.remove('hidden');
+        card.classList.add('ring-2', 'ring-rose-400', 'border-rose-300');
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-xl bg-madrasah-50 hover:bg-madrasah-100 text-madrasah-800 border border-madrasah-300 font-semibold text-xs flex items-center gap-2 transition cursor-pointer';
+        btn.innerHTML = `
+          <svg class="w-4 h-4 text-madrasah-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+          <span>Mulai Rekam Suara</span>
+        `;
+        status.classList.add('hidden');
+        const interimEl = document.getElementById(`interimText-${stageId}`);
+        if (interimEl) interimEl.textContent = '';
+        card.classList.remove('ring-2', 'ring-rose-400', 'border-rose-300');
+      }
+    }
+
+    function stopRecordingUI() {
+      conversationStages.forEach(s => updateRecordingUI(s.id, false));
+    }
+
+    function clearStageAnswer(stageId) {
+      document.getElementById(`answerStage-${stageId}`).value = '';
+    }
+
+    // =========================================================================
+    // 4. TIMER SESI 25 MENIT
+    // =========================================================================
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btnText = document.getElementById('textStartTimer');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btnText.textContent = 'Lanjut';
+      } else {
+        btnText.textContent = 'Jeda';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btnText.textContent = 'Selesai';
+            showToast('Waktu sesi 25 menit telah tercapai. Silakan rangkum kesepakatan.', 'info');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 25 * 60;
+      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+      document.getElementById('textStartTimer').textContent = 'Mulai';
+    }
+
+    // =========================================================================
+    // 5. GENERATOR REKOMENDASI CERDAS BERDASARKAN HASIL WAWANCARA
+    // =========================================================================
+    function generateRecommendations() {
+      const ans1 = document.getElementById('answerStage-1').value.trim();
+      const ans2 = document.getElementById('answerStage-2').value.trim();
+      const ans3 = document.getElementById('answerStage-3').value.trim();
+      const ans4 = document.getElementById('answerStage-4').value.trim();
+      const ans5 = document.getElementById('answerStage-5').value.trim();
+
+      const combinedText = `${ans1} ${ans2} ${ans3} ${ans4} ${ans5}`.toLowerCase();
+      const guruName = document.getElementById('inputGuru').value.trim() || 'Guru (Kode)';
+      const mapel = document.getElementById('inputMapel').value.trim();
+      const periode = document.getElementById('inputPeriode').value;
+
+      if (!combinedText.trim()) {
+        showToast('Isi atau rekam minimal satu tahap wawancara terlebih dahulu agar rekomendasi dapat disesuaikan.', 'warning');
+        return;
+      }
+
+      // Analisis Konteks Kata Kunci Pendidikan & Madrasah
+      let tujuan = '';
+      let langkahKecil = '';
+      let dukungan = '';
+      let tinjau = periode === 'Awal Semester'
+        ? 'Tengah Semester / Pertemuan Akhir Semester (8–12 pekan ke depan)'
+        : 'Awal Semester Berikutnya / Rapat Evaluasi Bulanan';
+
+      // Deteksi tema dari Tahap 3 (Inovasi/Transformasional) & keseluruhan percakapan
+      if (/osn|ksm|olimpiade|lomba|kompetisi|prestasi|bimbingan/.test(combinedText)) {
+        tujuan = `Meningkatkan mutu pembinaan prestasi peserta didik (${mapel || 'KSM/OSN'}) secara terstruktur dan berkelanjutan.`;
+        langkahKecil = ans3
+          ? `Menerapkan rencana inovasi guru: "${truncateSentence(ans3, 110)}" dengan jadwal bimbingan rutin 1x sepekan.`
+          : 'Menyusun silabus latihan soal terarah dan melaksanakan klinik bimbingan intensif 1x per pekan.';
+        dukungan = ans4
+          ? `${truncateSentence(ans4, 100)} + fasilitasi bank soal & koordinasi jadwal oleh Waka Kurikulum/Kesiswaan.`
+          : 'Dukungan jadwal bimbingan khusus, akses modul KSM/OSN, dan peran guru sebagai koordinator pembina.';
+      } else if (/metode|model|diskusi|proyek|praktik|praktikum|aktif|media|digital|quiz|video|literasi/.test(combinedText)) {
+        tujuan = `Meningkatkan keaktifan dan pemahaman belajar siswa di kelas ${mapel ? `(${mapel})` : ''} melalui variasi metode pembelajaran.`;
+        langkahKecil = ans3
+          ? `Mencoba praktik baru di kelas: "${truncateSentence(ans3, 115)}" pada minimal 2 pertemuan bulan ini.`
+          : 'Menerapkan satu metode pembelajaran aktif/media interaktif baru pada satu kompetensi dasar dan mencatat respons siswa.';
+        dukungan = ans4
+          ? `${truncateSentence(ans4, 100)} + berbagi praktik baik di forum Kombel/MGMP madrasah.`
+          : 'Fasilitasi sarana media ajar/laboratorium oleh madrasah dan berbagi praktik baik dalam Kombel/MGMP.';
+      } else if (/disiplin|jam|hadir|waktu|terlambat|kosong|pengganti|tugas|kelas/.test(combinedText)) {
+        tujuan = 'Memperkuat efektivitas pengelolaan waktu belajar dan meminimalkan jam kosong sesuai komitmen bersama madrasah.';
+        langkahKecil = ans3
+          ? `Menjalankan komitmen: "${truncateSentence(ans3, 110)}" serta menyiapkan modul tugas mandiri jika berhalangan hadir.`
+          : 'Menyiapkan lembar aktivitas mandiri terstruktur sebelum jam pelajaran dan hadir tepat waktu sesuai jadwal.';
+        dukungan = ans4
+          ? `${truncateSentence(ans4, 100)} + koordinasi piket harian & Waka Kurikulum.`
+          : 'Koordinasi cepat dengan guru piket/Waka Kurikulum saat ada tugas luar dan pendampingan sejawat.';
+      } else if (/perangkat|modul|rpp|asesmen|penilaian|evaluasi|diagnostik|remedial/.test(combinedText)) {
+        tujuan = `Menyelaraskan perangkat pembelajaran dan asesmen formatif agar lebih responsif terhadap kebutuhan belajar siswa.`;
+        langkahKecil = ans3
+          ? `Mengujicobakan: "${truncateSentence(ans3, 110)}" pada satu unit pembelajaran semester ini.`
+          : 'Menyederhanakan instrumen asesmen formatif di akhir pertemuan untuk memetakan siswa yang butuh pengayaan/remedial.';
+        dukungan = ans4
+          ? `${truncateSentence(ans4, 100)} + umpan balik supervisi akademik.`
+          : 'Pendampingan penyusunan perangkat oleh Waka Kurikulum dan diskusi rutin di Kombel madrasah.';
+      } else {
+        // Rekomendasi umum berbasis hasil input Tahap 2, 3, dan 4
+        tujuan = ans2
+          ? `Mempertahankan praktik baik (${truncateSentence(ans2, 75)}) dan meningkatkan mutu pembelajaran di kelas.`
+          : `Meningkatkan kualitas proses pembelajaran dan keterlibatan aktif peserta didik ${mapel ? `pada mata pelajaran ${mapel}` : ''}.`;
+
+        langkahKecil = ans3
+          ? `Melaksanakan satu langkah baru: "${truncateSentence(ans3, 120)}" secara konsisten bulan ini.`
+          : 'Menerapkan satu perbaikan kecil dalam interaksi kelas dan mencatat perkembangan siswa setiap pekan.';
+
+        dukungan = ans4
+          ? `${truncateSentence(ans4, 120)}`
+          : 'Dukungan moral & fasilitasi Kepala Madrasah serta kolaborasi berbagi praktik baik di Kombel/MGMP.';
+      }
+
+      // Masukkan ke baris pertama Tabel 4 (atau buat baris baru jika baris pertama sudah diisi khusus)
+      const tbody = document.getElementById('agreementTableBody');
+      let targetRow = tbody.querySelector('tr');
+      if (!targetRow) {
+        addAgreementRow();
+        targetRow = tbody.querySelector('tr');
+      }
+
+      const cells = targetRow.querySelectorAll('[contenteditable="true"]');
+      if (cells.length >= 5) {
+        cells[0].textContent = guruName;
+        cells[1].textContent = tujuan;
+        cells[2].textContent = langkahKecil;
+        cells[3].textContent = dukungan;
+        cells[4].textContent = tinjau;
+      }
+
+      // Isi rangkuman otomatis ke Tahap 5 jika masih kosong
+      const stage5Box = document.getElementById('answerStage-5');
+      if (!stage5Box.value.trim()) {
+        stage5Box.value = `Apresiasi atas capaian positif guru di kelas. Disepakati satu langkah kecil: ${langkahKecil} Dukungan madrasah siap difasilitasi dan akan ditinjau kembali pada ${tinjau.toLowerCase()}.`;
+      }
+
+      // Scroll halus ke Tabel 4 Catatan Kesepakatan
+      document.getElementById('agreementSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Rekomendasi kesepakatan berhasil dibuat! Silakan sunting bersama guru bila perlu.', 'success');
+    }
+
+    function truncateSentence(text, maxLen) {
+      const clean = text.replace(/\s+/g, ' ').trim();
+      if (clean.length <= maxLen) return clean;
+      return clean.substring(0, maxLen).trim() + '...';
+    }
+
+    // =========================================================================
+    // 6. PENGELOLAAN TABEL 4 (TAMBAH / HAPUS BARIS & SINKRONISASI IDENTITAS)
+    // =========================================================================
+    function addAgreementRow() {
+      const tbody = document.getElementById('agreementTableBody');
+      const guruVal = document.getElementById('inputGuru').value.trim();
+      const tr = document.createElement('tr');
+      tr.className = 'align-top hover:bg-slate-50/70 transition';
+      tr.innerHTML = `
+        <td class="p-2.5 border-r border-slate-300 font-medium text-slate-800">
+          <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed cell-guru" data-placeholder="Nama / Kode Guru...">${escapeHtml(guruVal)}</div>
+        </td>
+        <td class="p-2.5 border-r border-slate-300 text-slate-800">
+          <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Tujuan pengembangan pembelajaran..."></div>
+        </td>
+        <td class="p-2.5 border-r border-slate-300 text-slate-800">
+          <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Satu langkah kecil konkret yang disepakati..."></div>
+        </td>
+        <td class="p-2.5 border-r border-slate-300 text-slate-800">
+          <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Dukungan madrasah / peran guru..."></div>
+        </td>
+        <td class="p-2.5 text-slate-800">
+          <div contenteditable="true" class="min-h-[68px] p-1.5 leading-relaxed" data-placeholder="Waktu tinjau ulang..."></div>
+        </td>
+        <td class="no-print p-2 text-center align-middle">
+          <button onclick="removeAgreementRow(this)" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition" title="Hapus baris">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    function removeAgreementRow(btn) {
+      const tbody = document.getElementById('agreementTableBody');
+      if (tbody.rows.length <= 1) {
+        // Jika tinggal 1 baris, bersihkan isinya saja
+        const cells = tbody.rows[0].querySelectorAll('[contenteditable="true"]');
+        cells.forEach(c => c.textContent = '');
+        showToast('Isi baris pertama telah dibersihkan.', 'info');
+        return;
+      }
+      btn.closest('tr').remove();
+    }
+
+    function syncIdentity() {
+      const guru = document.getElementById('inputGuru').value.trim();
+      const kamad = document.getElementById('inputKamad').value.trim();
+
+      document.getElementById('displayNamaGuru').textContent = guru || '( Nama / Kode Guru )';
+      document.getElementById('displayNamaKamad').textContent = kamad || '( Nama Kepala Madrasah )';
+
+      // Sinkronkan kolom pertama Tabel 4 jika masih kosong atau mengikuti nama guru
+      const firstGuruCell = document.querySelector('#agreementTableBody .cell-guru');
+      if (firstGuruCell && guru) {
+        firstGuruCell.textContent = guru;
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // 7. PAPAN TANDA TANGAN DIGITAL (HTML5 CANVAS - MOUSE & TOUCH)
+    // =========================================================================
+    const signaturePads = {};
+
+    function initSignaturePad(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function resizeCanvas() {
+        // Simpan gambar sementara sebelum resize agar tanda tangan tidak hilang
+        const tempImg = canvas.toDataURL();
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#0f172a';
+
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = tempImg;
+      }
+
+      // Inisialisasi ukuran awal
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = '#0f172a';
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - r.left,
+          y: clientY - r.top
+        };
+      }
+
+      function startDraw(e) {
+        drawing = true;
+        const pos = getPos(e);
+        lastX = pos.x;
+        lastY = pos.y;
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        if (e.cancelable) e.preventDefault();
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        lastX = pos.x;
+        lastY = pos.y;
+      }
+
+      function endDraw() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+
+      signaturePads[canvasId] = { canvas, ctx, resizeCanvas };
+    }
+
+    function clearSignature(canvasId) {
+      const pad = signaturePads[canvasId];
+      if (!pad) return;
+      const rect = pad.canvas.getBoundingClientRect();
+      pad.ctx.clearRect(0, 0, rect.width, rect.height);
+    }
+
+    window.addEventListener('resize', () => {
+      Object.values(signaturePads).forEach(pad => pad.resizeCanvas());
+    });
+
+    // =========================================================================
+    // 8. SALIN TEKS RINGKASAN, RESET SESI & NOTIFIKASI TOAST
+    // =========================================================================
+    function copySummaryText() {
+      const guru = document.getElementById('inputGuru').value.trim() || '-';
+      const mapel = document.getElementById('inputMapel').value.trim() || '-';
+      const tanggal = document.getElementById('inputTanggal').value || '-';
+      const periode = document.getElementById('inputPeriode').value;
+      const kamad = document.getElementById('inputKamad').value.trim() || '-';
+
+      let rowsText = '';
+      document.querySelectorAll('#agreementTableBody tr').forEach((tr, idx) => {
+        const cells = tr.querySelectorAll('[contenteditable="true"]');
+        if (cells.length >= 5) {
+          rowsText += `\n${idx + 1}. Guru: ${cells[0].textContent.trim() || guru}\n   - Tujuan: ${cells[1].textContent.trim() || '-'}\n   - Langkah Kecil: ${cells[2].textContent.trim() || '-'}\n   - Dukungan: ${cells[3].textContent.trim() || '-'}\n   - Jadwal Tinjau: ${cells[4].textContent.trim() || '-'}\n`;
+        }
+      });
+
+      const summary = `CATATAN KESEPAKATAN PEMBINAAN GURU\n` +
+        `========================================\n` +
+        `Guru / Kode   : ${guru}\n` +
+        `Mapel / Tugas : ${mapel}\n` +
+        `Tanggal       : ${tanggal} (${periode})\n` +
+        `Kepala Madrasah: ${kamad}\n` +
+        `----------------------------------------` +
+        rowsText;
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = summary;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Ringkasan Catatan Kesepakatan berhasil disalin ke clipboard!', 'success');
+      } catch (err) {
+        showToast('Gagal menyalin teks.', 'error');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function resetAllSession() {
+      if (isRecording) {
+        isRecording = false;
+        activeStageId = null;
+        try { recognition.stop(); } catch (e) {}
+        stopRecordingUI();
+      }
+      document.getElementById('inputGuru').value = '';
+      document.getElementById('inputMapel').value = '';
+      document.getElementById('inputTanggal').valueAsDate = new Date();
+      conversationStages.forEach(s => {
+        document.getElementById(`answerStage-${s.id}`).value = '';
+      });
+      const tbody = document.getElementById('agreementTableBody');
+      while (tbody.rows.length > 1) {
+        tbody.deleteRow(1);
+      }
+      tbody.rows[0].querySelectorAll('[contenteditable="true"]').forEach(c => c.textContent = '');
+      document.getElementById('extraNotes').textContent = '';
+      clearSignature('sigCanvasGuru');
+      clearSignature('sigCanvasKamad');
+      syncIdentity();
+      resetTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Formulir sesi baru siap digunakan.', 'info');
+    }
+
+    function showToast(message, type = 'info') {
+      const box = document.getElementById('toastBox');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-madrasah-900 text-white border-madrasah-700',
+        warning: 'bg-amber-800 text-white border-amber-600',
+        error: 'bg-rose-800 text-white border-rose-600',
+        info: 'bg-slate-800 text-white border-slate-700'
+      };
+      toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 pointer-events-auto`;
+      toast.textContent = message;
+      box.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('inputTanggal').valueAsDate = new Date();
+      renderStages();
+      initSpeechRecognition();
+      initSignaturePad('sigCanvasGuru');
+      initSignaturePad('sigCanvasKamad');
+    });
+  </script>
+</body>
+</html>
